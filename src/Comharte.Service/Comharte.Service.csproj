@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	  <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;IDE0290</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;IDE0290</NoWarn>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="Comharte.Tests.Unit" />
+		<InternalsVisibleTo Include="Comharte.Tests.Integration" />
+		<InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="Application\Handlers\IQueryHandler.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+    <ProjectReference Include="..\Comharte.Core\Comharte.Core.csproj" />
+    <ProjectReference Include="..\Comharte.Models\Comharte.Models.csproj" />
+    <ProjectReference Include="..\Comharte.Utils\Comharte.Utils.csproj" />
+  </ItemGroup>
+  
+</Project>
